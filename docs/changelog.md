@@ -4,6 +4,14 @@ Release Plan will generate a Changelog from your pull requests title. It is
 using the [`github-changelog`](https://www.npmjs.com/package/github-changelog)
 package to gather all changes for the next release.
 
+When preparing a release, Release Plan updates the repository-level
+`CHANGELOG.md` and also maintains a `CHANGELOG.md` beside each changed workspace
+package's `package.json`. Each package changelog includes only the sections and
+pull requests associated with that package. If the root package is also
+released, its package-specific changelog is written as
+`CHANGELOG.<package-name>.md` so it does not conflict with the aggregate
+`CHANGELOG.md`.
+
 By default `github-changelog` will show all pull requests that have been merged
 since the latest tagged commit in the repository. That is however only true for
 pull requests with certain labels applied. The labels that are supported by
